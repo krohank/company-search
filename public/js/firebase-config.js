@@ -7,8 +7,8 @@
 // Set this to null and the page hides everything to do with accounts. The search
 // works as usual.
 export const firebaseConfig = {
-  apiKey: 'AIzaSyA6ymGuwaQ1uOKV_hRQIXrLaZDjRbC5q7g',
-  authDomain: 'billing-eab18.firebaseapp.com',
-  projectId: 'billing-eab18',
-  appId: '1:943425312785:web:df617fd722720e5a8639b0',
+  apiKey: 'AIzaSyCarjAW0rt58yzt1Hzd-iEryiSRbehHaws',
+  authDomain: 'company-57aad.firebaseapp.com',
+  projectId: 'company-57aad',
+  appId: '1:452046039927:web:7818ee808523a7ceef8f72',
 };
