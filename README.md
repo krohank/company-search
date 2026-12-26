@@ -5,19 +5,23 @@
 A take-home project for FileSure, over its sample list of 600 made-up companies. It is one page of plain
 HTML, CSS and JavaScript, with nothing to build. Searching needs no account.
 
+**Live page: [company-search-three.vercel.app](https://company-search-three.vercel.app/)**
+
 ![Typing a misspelt name, an old name, part of a company number, and a name that isn't in the list](docs/screenshots/demo.gif)
 
 ## Try these
 
-| Type this | What you get |
+Each one opens on the live page.
+
+| Search for this | What you get |
 | --- | --- |
-| `wasundara stils` | Vasundhra Steels. The page shows how it read the name and marks the letters it changed. |
-| `everline foods` | Quillon Agro India, which used to be called Everline Foods. |
-| `100685` | The one company whose number ends that way. |
-| `U16488TG1997PTC100686` | "No company has the number…", then the one that is a digit away. |
-| `manthan logistics 1997` | One company out of seven with that name. A state or a status works too. |
-| `Invoice from Manthan Logistics Pvt Ltd, CIN: U16488TG1997PTC100685, Hyderabad 500001` | The company number, picked out of the text. |
-| `manthan bakery` | Nothing, and why: no company has "bakery" in its name. It offers `manthan`, which finds 33. |
+| [`wasundara stils`](https://company-search-three.vercel.app/?q=wasundara+stils) | Vasundhra Steels. The page shows how it read the name and marks the letters it changed. |
+| [`everline foods`](https://company-search-three.vercel.app/?q=everline+foods) | Quillon Agro India, which used to be called Everline Foods. |
+| [`100685`](https://company-search-three.vercel.app/?q=100685) | The one company whose number ends that way. |
+| [`U16488TG1997PTC100686`](https://company-search-three.vercel.app/?q=U16488TG1997PTC100686) | "No company has the number…", then the one that is a digit away. |
+| [`manthan logistics 1997`](https://company-search-three.vercel.app/?q=manthan+logistics+1997) | One company out of seven with that name. A state or a status works too. |
+| [`Invoice from Manthan Logistics Pvt Ltd, CIN: U16488TG1997PTC100685, Hyderabad 500001`](https://company-search-three.vercel.app/?q=Invoice+from+Manthan+Logistics+Pvt+Ltd%2C+CIN%3A+U16488TG1997PTC100685%2C+Hyderabad+500001) | The company number, picked out of the text. |
+| [`manthan bakery`](https://company-search-three.vercel.app/?q=manthan+bakery) | Nothing, and why: no company has "bakery" in its name. It offers `manthan`, which finds 33. |
 
 ## The hard part is not the spelling
 
