@@ -66,18 +66,17 @@ The list and the company take turns on the screen, and the phone's Back button r
 
 The search is one file, [`public/js/search.js`](public/js/search.js), with no page code in it.
 
-```mermaid
-flowchart LR
-  typed["What you typed"] -- "a name" --> fix["Fix the words"] --> keep["Keep companies<br>with every word"] --> rank["Rank them"] --> say["Show them, and<br>say what changed"]
-  typed -- "a number" --> number["Match all or part of it,<br>or find the closest"] --> say
-```
-
 1. **Fix the words.** The whole list uses only 59 different words: 40 in the names, and 19 in the states and
    statuses. Each typed word is compared with all of them, by spelling and by sound, so `wasundara stils`
    becomes `vasundhra steels`.
 2. **Keep the companies that have every word** in the name they have now, or in the one they had before.
 3. **Rank them.** Rare words count for more than common ones. "Private", "Limited" and "India" only
    nudge the order, so `Pvt Ltd` never hides a match.
+
+**Company numbers take their own path.** Any part of a number works, a full number is picked out of pasted
+text, and a mistyped one shows the closest match and says that it isn't exact.
+
+When the search changes, ignores or guesses something, the page says so.
 
 **How well it works.** The tests break every company name in the list at random. With one slip in each of the
 first two words, the right company still came out in the first group at least 99.8% of the time, over five
