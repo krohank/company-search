@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company search | FileSure</title>
+  <meta name="description" content="Find a company by its name, its old name or its company number, even with a spelling mistake.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="assets/filesure-mark.png">
+  <link rel="preload" href="assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/companies.csv" as="fetch" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <!-- All of the page's own scripts, so they load together and not one after another.
+       Firebase is not here: it only loads when someone signs in. -->
+  <link rel="modulepreload" href="js/data.js">
+  <link rel="modulepreload" href="js/search.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/messages.js">
+  <link rel="modulepreload" href="js/list.js">
+  <link rel="modulepreload" href="js/record.js">
+  <link rel="modulepreload" href="js/filters.js">
+  <link rel="modulepreload" href="js/check.js">
+  <link rel="modulepreload" href="js/check-view.js">
+  <link rel="modulepreload" href="js/firebase.js">
+  <link rel="modulepreload" href="js/firebase-config.js">
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/account-dialogs.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header wrap">
+    <a class="logo" href="./"><img src="assets/filesure-logo.png" width="480" height="71" alt="FileSure company search"></a>
+    <nav aria-label="Main">
+      <button class="nav-button" id="check-button" type="button" aria-pressed="false">Check a list</button>
+      <button class="nav-button" id="saved-button" type="button" aria-pressed="false" hidden>Saved <span id="saved-count"></span></button>
+      <button class="nav-button" id="account-button" type="button" hidden><span id="account-label">Sign in</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">Company search</h1>
+
+    <!-- The box reads as one sentence: "Find" + what you type. -->
+    <form class="search" id="search-form" role="search">
+      <div class="wrap">
+        <div class="search__box">
+          <label for="query">Find<span class="visually-hidden"> a company by name, old name or company number</span></label>
+          <input id="query" name="q" type="search" placeholder="a company by name or number"
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <button class="icon-button" id="clear-query" type="button" aria-label="Clear search" hidden>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="wrap panes">
+      <form class="filters" id="filters" aria-label="Filters">
+        <div class="menu" id="status-menu">
+          <button class="menu__button" type="button" aria-expanded="false" aria-controls="status-options">
+            <span class="visually-hidden">Status: </span><span id="status-label">Any status</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+          </button>
+          <div class="menu__panel" id="status-options" role="group" aria-label="Status"></div>
+        </div>
+        <div class="menu" id="state-menu">
+          <button class="menu__button" type="button" aria-expanded="false" aria-controls="state-options">
+            <span class="visually-hidden">State: </span><span id="state-label">Any state</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+          </button>
+          <div class="menu__panel" id="state-options" role="group" aria-label="State"></div>
+        </div>
+        <button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button>
+      </form>
+
+      <section class="results" id="results" aria-labelledby="results-title" aria-busy="true" tabindex="-1">
+        <!-- How the search was understood, when it changed or guessed anything. -->
+        <p class="reading" id="reading" hidden></p>
+        <div class="results__head">
+          <h2 id="results-title">Loading companies</h2>
+          <button class="button button--small" id="download" type="button" title="Download this list to open in Excel" hidden>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>Download
+          </button>
+        </div>
+        <div id="list">
+          <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <noscript><p>This search runs in your browser, so it needs JavaScript turned on.</p></noscript>
+        </div>
+      </section>
+
+      <section class="results check" id="check" aria-labelledby="check-heading" tabindex="-1" hidden>
+        <h2 id="check-heading">Check a list</h2>
+        <label for="pasted">Paste names or numbers, one on each line</label>
+        <textarea id="pasted" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <button class="text-button" id="try-example" type="button">Use an example list</button>
+        <button class="text-button" id="clear-pasted" type="button" hidden>Clear the list</button>
+        <div id="check-list"></div>
+      </section>
+
+      <aside class="side" aria-label="Company details">
+        <div class="side__inner">
+          <button class="button back" id="back" type="button">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"></use></svg>Back to the list
+          </button>
+          <div id="record"><p class="loading">Loading companies</p></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>A take-home project for FileSure. The 600 companies come from its sample list and are made up.</p>
+  </footer>
+
+  <dialog class="dialog" id="sign-in" aria-labelledby="sign-in-title">
+    <div class="dialog__head">
+      <h2 id="sign-in-title">Sign in</h2>
+      <button class="icon-button close" type="button" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
+      </button>
+    </div>
+    <p id="sign-in-reason" hidden></p>
+    <div class="with-google" id="with-google">
+      <button class="button button--wide button--google" id="google" type="button">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google"></use></svg>Continue with Google
+      </button>
+      <p>or use your email</p>
+    </div>
+    <form id="sign-in-form" novalidate>
+      <p class="error" role="alert" data-error="" hidden></p>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" aria-describedby="email-error">
+        <p class="error" id="email-error" data-error="email" hidden></p>
+      </div>
+      <div class="field" id="password-field">
+        <label for="password">Password</label>
+        <div class="field__password">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="password-hint password-error">
+          <button class="show-password" type="button" data-for="password">Show</button>
+        </div>
+        <p class="error" id="password-error" data-error="password" hidden></p>
+        <p class="hint" id="password-hint" hidden>At least 10 characters.</p>
+        <button class="text-button" id="forgot" type="button">Forgot your password?</button>
+      </div>
+      <p id="reset-sent" role="status" hidden></p>
+      <button class="button button--main button--wide" id="sign-in-submit" type="submit">Sign in</button>
+    </form>
+    <p class="dialog__switch"><span id="switch-text">New here?</span> <button class="text-button" id="switch-mode" type="button">Create an account</button></p>
+  </dialog>
+
+  <dialog class="dialog" id="account" aria-labelledby="account-title">
+    <div class="dialog__head">
+      <h2 id="account-title">Your account</h2>
+      <button class="icon-button close" type="button" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
+      </button>
+    </div>
+    <p>Signed in as <b id="account-email"></b></p>
+    <div class="confirm-email" id="confirm-email" hidden>
+      <p>Confirm your email with the link we sent you, so you can get back in if you forget your password.</p>
+      <button class="text-button" id="send-again" type="button">Send the link again</button>
+    </div>
+    <p id="account-said" role="status" hidden></p>
+    <button class="button button--wide" id="sign-out" type="button">Sign out</button>
+    <details id="change-password">
+      <summary>Change password</summary>
+      <form id="password-form" novalidate>
+        <div class="field">
+          <label for="current">Password you use now</label>
+          <div class="field__password">
+            <input id="current" name="current" type="password" autocomplete="current-password" maxlength="200" aria-describedby="current-error">
+            <button class="show-password" type="button" data-for="current">Show</button>
+          </div>
+          <p class="error" id="current-error" data-error="current" hidden></p>
+        </div>
+        <div class="field">
+          <label for="replacement">New password</label>
+          <div class="field__password">
+            <input id="replacement" name="replacement" type="password" autocomplete="new-password" maxlength="200" aria-describedby="replacement-error">
+            <button class="show-password" type="button" data-for="replacement">Show</button>
+          </div>
+          <p class="error" id="replacement-error" data-error="replacement" hidden></p>
+        </div>
+        <p class="error" role="alert" data-error="" hidden></p>
+        <button class="button button--main" type="submit">Change password</button>
+      </form>
+    </details>
+    <details>
+      <summary>Delete account</summary>
+      <form id="delete-form" novalidate>
+        <p>This removes your email, your saved companies and your notes. It can’t be undone.</p>
+        <div class="field" id="delete-password">
+          <label for="confirm">Your password</label>
+          <div class="field__password">
+            <input id="confirm" name="confirm" type="password" autocomplete="current-password" maxlength="200" aria-describedby="confirm-error">
+            <button class="show-password" type="button" data-for="confirm">Show</button>
+          </div>
+          <p class="error" id="confirm-error" data-error="confirm" hidden></p>
+        </div>
+        <p class="error" role="alert" data-error="" hidden></p>
+        <button class="button button--danger" type="submit">Delete account</button>
+      </form>
+    </details>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="visually-hidden" id="announce" role="status"></div>
+</body>
+</html>
