@@ -67,14 +67,9 @@ The list and the company take turns on the screen, and the phone's Back button r
 The search is one file, [`public/js/search.js`](public/js/search.js), with no page code in it.
 
 ```mermaid
-flowchart TD
-  typed["What you typed"] --> which{"Does it hold a<br>company number?"}
-  which -- "No" --> fix["Fix each word<br>wasundara → vasundhra"]
-  fix --> keep["Keep the companies that have<br>every word, now or before"]
-  keep --> rank["Rank them<br>rare words count for more"]
-  which -- "Yes" --> number["Match all or part of it,<br>or find the closest"]
-  rank --> say["Show them, and say what<br>was changed or guessed"]
-  number --> say
+flowchart LR
+  typed["What you typed"] -- "a name" --> fix["Fix the words"] --> keep["Keep companies<br>with every word"] --> rank["Rank them"] --> say["Show them, and<br>say what changed"]
+  typed -- "a number" --> number["Match all or part of it,<br>or find the closest"] --> say
 ```
 
 1. **Fix the words.** The whole list uses only 59 different words: 40 in the names, and 19 in the states and
